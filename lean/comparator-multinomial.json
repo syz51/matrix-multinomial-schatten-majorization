@@ -1,0 +1,20 @@
+{
+  "challenge_module": "StatementMultinomial",
+  "solution_module": "SolutionMultinomial",
+  "theorem_names": [
+    "MatrixInequalities.psd_sum_douglas_factorization",
+    "MatrixInequalities.noncommutative_trinomial_eight_ninths_psd",
+    "MatrixInequalities.mercedes_benz_povm_sharpness_psd",
+    "MatrixInequalities.multinomial4_13_16_bound_psd",
+    "MatrixInequalities.multinomial4_planar_4gon_sharpness_psd",
+    "MatrixInequalities.orderedQuarticMultinomialSum_three",
+    "MatrixInequalities.orderedQuarticMultinomialSum_four",
+    "MatrixInequalities.planar_mgon_ordered_multinomial_exact"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

@@ -1,0 +1,49 @@
+cff-version: 1.2.0
+message: "If you cite this paper or its Lean 4 formalization, please cite it using the metadata below."
+type: software
+title: "Sharp Noncommutative Quartic Matrix Multinomial Bounds and Schatten S_p Hermitian Sandwich Majorization"
+version: 1.0.0
+doi: 10.5281/zenodo.24947251
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24947251
+    description: Zenodo Concept DOI (resolves to latest version)
+  - type: doi
+    value: 10.5281/zenodo.24947252
+    description: Zenodo Version DOI for v1.0.0
+date-released: "2026-12-08"
+authors:
+  - family-names: Sun
+    given-names: Yizhe
+    email: syzroy@gmail.com
+    orcid: "https://orcid.org/0009-0005-6505-5461"
+repository-code: "https://github.com/syz51/matrix-multinomial-schatten-majorization"
+# Single SPDX string required by Zenodo InvenioRDM; manuscript text under paper/ is CC-BY-4.0 (see LICENSE).
+license: MIT
+keywords:
+  - matrix analysis
+  - noncommutative multinomial theorem
+  - Schatten p-norms
+  - Ky Fan majorization
+  - Hermitian sandwich inequality
+  - contraction parallelogram
+  - noncommutative sum-of-squares
+  - Lean 4
+  - formal verification
+abstract: >-
+  Motivated by the recent noncommutative binomial trace theorem of Kumar and Meka (2026),
+  we establish sharp dimension-free ordered quartic matrix multinomial bounds and universal
+  Schatten-norm inequalities for finite-dimensional complex matrices. For positive
+  semidefinite matrices of arbitrary dimension, we prove the sharp ordered quartic lower
+  bounds 8/9 for m = 3 (attained by the Mercedes-Benz qubit POVM) and 13/16 for m = 4
+  (attained by the planar 4-gon POVM via an explicit 11-orbit, 33-square integer
+  noncommutative sum-of-squares identity), together with the exact closed-form planar
+  m-gon law M_m = 2 − (6/m²) cot²(π/m) for every m ≥ 3. Extending the Frobenius contraction
+  parallelogram underlying the m = 3 bound to all Schatten norms 1 ≤ p ≤ ∞ yields universal
+  Ky Fan weak majorization ‖S² − 2H²‖_(k) ≤ ‖S²‖_(k) for Hermitian sandwiches −S ⪯ H ⪯ S,
+  the full Schatten S_p contraction parallelogram via block dilation and McCarthy–Clarkson
+  interpolation, and boundary counterexamples establishing that symmetrization is necessary
+  and that, among integer exponents, the quadratic exponent k = 2 is sharp. Every numbered
+  theorem, proposition, and lemma (22 comparator-checked declarations) is formally verified
+  in Lean 4 directly from standard Mathlib definitions, accompanied by a 60-digit
+  FLINT/SymPy verification suite.

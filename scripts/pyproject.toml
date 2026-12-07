@@ -1,0 +1,9 @@
+[project]
+name = "matrix-multinomial-schatten-majorization-cert"
+version = "1.0.0"
+description = "Independent 60-digit FLINT/Arb and exact SymPy verification suite for Noncommutative Quartic Matrix Multinomial Bounds and Schatten S_p Hermitian Sandwich Majorization"
+requires-python = ">=3.11"
+dependencies = [
+    "python-flint>=0.7",
+    "sympy>=1.13",
+]

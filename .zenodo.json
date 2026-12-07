@@ -1,0 +1,25 @@
+{
+  "title": "Sharp Noncommutative Quartic Matrix Multinomial Bounds and Schatten S_p Hermitian Sandwich Majorization",
+  "version": "v1.0.0",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Sun, Yizhe",
+      "orcid": "0009-0005-6505-5461"
+    }
+  ],
+  "keywords": [
+    "matrix analysis",
+    "noncommutative multinomial theorem",
+    "Schatten p-norms",
+    "Ky Fan majorization",
+    "Hermitian sandwich inequality",
+    "contraction parallelogram",
+    "noncommutative sum-of-squares",
+    "Lean 4",
+    "formal verification"
+  ],
+  "description": "Motivated by the recent noncommutative binomial trace theorem of Kumar and Meka (2026), we establish sharp dimension-free ordered quartic matrix multinomial bounds and universal Schatten-norm inequalities for finite-dimensional complex matrices. For positive semidefinite matrices of arbitrary dimension, passing from two to three or more summands strictly reverses the binomial direction: we prove the sharp ordered quartic lower bounds 8/9 for m = 3 (attained by the Mercedes-Benz qubit POVM) and 13/16 for m = 4 (attained by the planar 4-gon POVM via an explicit 11-orbit, 33-square integer noncommutative sum-of-squares identity), together with the exact closed-form planar m-gon law M_m = 2 − (6/m²) cot²(π/m) for every m ≥ 3. The m = 3 proof rests on an exact Frobenius contraction self-commutator parallelogram; extending it to all Schatten norms 1 ≤ p ≤ ∞ yields a universal Ky Fan weak-majorization theorem ‖S² − 2H²‖_(k) ≤ ‖S²‖_(k) for Hermitian sandwiches −S ⪯ H ⪯ S, the full Schatten S_p contraction parallelogram via block dilation and McCarthy–Clarkson interpolation, and boundary counterexamples establishing that symmetrization is necessary and that, among integer exponents, the quadratic exponent k = 2 is sharp. Every numbered theorem, proposition, and lemma (22 comparator-checked declarations) is formally verified in Lean 4 directly from standard Mathlib definitions, accompanied by a 60-digit FLINT/SymPy verification suite."
+}

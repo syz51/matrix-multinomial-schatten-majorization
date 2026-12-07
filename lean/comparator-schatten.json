@@ -1,0 +1,26 @@
+{
+  "challenge_module": "StatementSchatten",
+  "solution_module": "SolutionSchatten",
+  "theorem_names": [
+    "MatrixInequalities.contraction_self_commutator_parallelogram_psd",
+    "MatrixInequalities.contraction_parallelogram_sharp_witness",
+    "MatrixInequalities.mirror_eigenvalues\u2080_le_psd",
+    "MatrixInequalities.contraction_parallelogram_schatten_ge_two_psd",
+    "MatrixInequalities.contraction_parallelogram_schatten_le_two_psd",
+    "MatrixInequalities.contraction_parallelogram_schatten_one_psd",
+    "MatrixInequalities.contraction_parallelogram_opNorm_psd",
+    "MatrixInequalities.unsymmetrized_sp_witnesses_schatten",
+    "MatrixInequalities.LibF.hermitian_sandwich_block_projection_bound",
+    "MatrixInequalities.LibF.hermitian_sandwich_kyFan_le",
+    "MatrixInequalities.LibF.hermitian_sandwich_schatten_rpow_le",
+    "MatrixInequalities.hermitian_sandwich_pow1_counterexample",
+    "MatrixInequalities.hermitian_sandwich_pow3_pow4_psd_counterexamples",
+    "MatrixInequalities.hermitian_sandwich_d3_cayley_unitary_counterexample"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
