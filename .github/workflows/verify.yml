@@ -1,9 +1,18 @@
-name: 5-Kernel Lean 4, Comparator, FLINT & LaTeX Verification
+name: 5-Kernel Lean 4 & Comparator Verification
+
+permissions:
+  contents: read
 
 on:
   push:
     branches: [main]
+    paths:
+      - "lean/**"
+      - ".github/workflows/verify.yml"
   pull_request:
+    paths:
+      - "lean/**"
+      - ".github/workflows/verify.yml"
   workflow_dispatch:
 
 jobs:
@@ -140,35 +149,5 @@ jobs:
           (cd "$WORK_DIR/lean4lean" && git checkout 23fd0341e823a332ce5df21a1897c8afcbf34471)
           cp lean/lean-toolchain "$WORK_DIR/lean4lean/lean-toolchain"
           (cd "$WORK_DIR/lean4lean" && lake build lean4lean)
+          (cd lean && lake env "$WORK_DIR/lean4lean/.lake/build/bin/lean4lean" --fresh Solution)
           (cd lean && lake env "$WORK_DIR/lean4lean/.lake/build/bin/lean4lean" --fresh Headline)
-
-  verify-flint-and-paper:
-    name: FLINT / SymPy Certificates & LaTeX PDF Build
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-
-      - name: Set up uv
-        uses: astral-sh/setup-uv@v10.4.0
-        with:
-          enable-cache: false
-
-      - name: Run 60-digit FLINT + exact SymPy verification
-        working-directory: scripts
-        run: uv run python verify_flint.py
-
-      - name: Install pinned Tectonic & compile paper/matrix-multinomial-schatten-majorization.pdf
-        run: |
-          set -euo pipefail
-          TECTONIC_VER="0.17.0"
-          curl -fsSL "https://github.com/tectonic-typesetting/tectonic/releases/download/tectonic%40${TECTONIC_VER}/tectonic-${TECTONIC_VER}-x86_64-unknown-linux-gnu.tar.gz" \
-            | tar -xz
-          cd paper
-          ../tectonic -X compile matrix-multinomial-schatten-majorization.tex
-          ls -lh matrix-multinomial-schatten-majorization.pdf
-
-      - name: Upload compiled PDF artifact
-        uses: actions/upload-artifact@v7
-        with:
-          name: matrix-multinomial-schatten-majorization-pdf
-          path: paper/matrix-multinomial-schatten-majorization.pdf

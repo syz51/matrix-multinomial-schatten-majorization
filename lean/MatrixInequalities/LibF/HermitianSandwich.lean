@@ -192,7 +192,7 @@ section HermitianSandwichMajorization
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- **Lemma 6 (Spectral Mirror & Block-Cancellation Projection Bound):**
+/-- **Lemma 5 (Spectral Mirror & Block-Cancellation Projection Bound):**
 For any `S ≥ 0`, Hermitian `H` with `S ± H ≥ 0`, and any orthogonal projections `Ep, Em` with
 `Ep * Em = 0`, `Re tr(Ep) = rp`, `Re tr(Em) = rm`, and `rp + rm ≤ Fintype.card n`:
 `Re tr(Ep (S² - 2 H²)) - Re tr(Em (S² - 2 H²)) ≤ F_{rp + rm}(S²)`. -/
@@ -539,6 +539,20 @@ theorem hermitian_sandwich_schatten_rpow_le {n : Type u} [Fintype n] [DecidableE
       matrixSchattenNorm p (S * S) ^ p :=
   fan_dominance_schatten_rpow
     (fun _ hk => hermitian_sandwich_kyFan_le hS hH hplus hminus hk) hp
+
+/-- **Theorem 2(i) (Universal Ky Fan Weak Majorization & All-`S_p` Hermitian Sandwich Dominance):**
+For every finite `n`, PSD `S`, and Hermitian `H` with `S ± H ≥ 0`:
+(1) `F_k(S² - 2 H²) ≤ F_k(S²)` for all `k ≤ Fintype.card n`;
+(2) `‖S² - 2 H²‖_{S_p}^p ≤ ‖S²‖_{S_p}^p` for all `p ≥ 1`. -/
+theorem hermitian_sandwich_kyFan_and_schatten_le {n : Type u} [Fintype n] [DecidableEq n]
+    {S H : Matrix n n ℂ} (hS : S.PosSemidef) (hH : H.IsHermitian)
+    (hplus : (S + H).PosSemidef) (hminus : (S - H).PosSemidef) :
+    (∀ {k : ℕ}, k ≤ Fintype.card n →
+      matrixKyFanNorm (S * S - (2 : ℂ) • (H * H)) k ≤ matrixKyFanNorm (S * S) k) ∧
+    (∀ {p : ℝ}, 1 ≤ p →
+      matrixSchattenNorm p (S * S - (2 : ℂ) • (H * H)) ^ p ≤ matrixSchattenNorm p (S * S) ^ p) :=
+  ⟨fun hk => hermitian_sandwich_kyFan_le hS hH hplus hminus hk,
+   fun hp => hermitian_sandwich_schatten_rpow_le hS hH hplus hminus hp⟩
 
 end HermitianSandwichMajorization
 

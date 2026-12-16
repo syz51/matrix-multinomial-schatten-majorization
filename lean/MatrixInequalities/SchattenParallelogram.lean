@@ -190,9 +190,10 @@ theorem mirror_eigenvalues₀_le_of_sqrt {n : Type u} [Fintype n] [DecidableEq n
     exact mul_le_mul_of_nonneg_right hanti (sq_nonneg _)
   exact hsub_le.trans hS2_le
 
-/-- **Spectral Mirror Eigenvalue Bounds (`S ≥ 0`, `1 - Tᴴ T ≥ 0`):**
+/-- **Theorem 2(ii) Spectral Mirror Eigenvalue Bounds (`S ≥ 0`, `1 - Tᴴ T ≥ 0`):**
 Proves Hermiticity of `S² - 2 P`, `2 P - S²`, and `S²` (`P = (S^{1/2} T S^{1/2})ᴴ (S^{1/2} T S^{1/2})`),
-and certifies `λ_j(S² - 2 P) ≤ λ_j(S²)` and `λ_j(2 P - S²) ≤ λ_j(S²)` for every `j`. -/
+and certifies the nontrivial Courant–Fischer mirror bound `λ_j(2 P - S²) ≤ λ_j(S²)` alongside the
+immediate Weyl-monotonicity upper bound `λ_j(S² - 2 P) ≤ λ_j(S²)` (from `P ≥ 0`) for every `j`. -/
 theorem mirror_eigenvalues₀_le_psd {n : Type u} [Fintype n] [DecidableEq n]
     {S T : Matrix n n ℂ} (hS : S.PosSemidef) (hT : (1 - Tᴴ * T).PosSemidef) :
     ∃ (hSub : (S * S - (2 : ℂ) • ((psdSqrt hS * T * psdSqrt hS)ᴴ * (psdSqrt hS * T * psdSqrt hS))).IsHermitian)
@@ -406,6 +407,45 @@ theorem contraction_parallelogram_opNorm_psd {n : Type u} [Fintype n] [Decidable
       rw [matrixSingularValue_zero_eq_opNorm, matrixSingularValue_zero_eq_opNorm, matToCLM_neg, norm_neg]
     linarith [hop_avg Y (-X)]
   exact max_le h1 h2
+
+/-- **Theorem 2(ii) (Full Schatten `S_p` Contraction Parallelogram for `1 ≤ p ≤ ∞` & `p = 2` Attainment):**
+For every finite `n`, PSD `S`, and contraction `T` (`1 - T Tᴴ ≥ 0`), with `W = S^{1/2} T S^{1/2}`,
+`P = Wᴴ W`, `Q = W Wᴴ`:
+- `2 ≤ p < ∞`: `‖S² - P - Q‖_{S_p}^p + ‖P - Q‖_{S_p}^p ≤ ‖S²‖_{S_p}^p`;
+- `1 < p ≤ 2` (`p⁻¹ + q⁻¹ = 1`): `‖S² - P - Q‖_{S_p}^q + ‖P - Q‖_{S_p}^q ≤ ‖S²‖_{S_p}^q`;
+- `p = 1`: `max ‖S² - P - Q‖_{S_1} ‖P - Q‖_{S_1} ≤ ‖S²‖_{S_1}`;
+- `p = ∞`: `max ‖S² - P - Q‖_op ‖P - Q‖_op ≤ ‖S²‖_op`;
+with exact `p = 2` attainment at `S = I₂`, `T = E₁₂` (`2 + 0 = 2`). -/
+theorem contraction_parallelogram_all_sp_psd :
+    (∀ {n : Type u} [Fintype n] [DecidableEq n] {S T : Matrix n n ℂ}
+      (hS : S.PosSemidef) (_hT : (1 - T * Tᴴ).PosSemidef),
+      let R := psdSqrt hS
+      let W := R * T * R
+      let P := Wᴴ * W
+      let Q := W * Wᴴ
+      (∀ {p : ℝ}, 2 ≤ p →
+        matrixSchattenNorm p (S * S - P - Q) ^ p + matrixSchattenNorm p (P - Q) ^ p ≤
+          matrixSchattenNorm p (S * S) ^ p) ∧
+      (∀ {p q : ℝ}, 1 < p → p ≤ 2 → 1 < q → p⁻¹ + q⁻¹ = 1 →
+        matrixSchattenNorm p (S * S - P - Q) ^ q + matrixSchattenNorm p (P - Q) ^ q ≤
+          matrixSchattenNorm p (S * S) ^ q) ∧
+      (max (matrixSchattenNorm 1 (S * S - P - Q)) (matrixSchattenNorm 1 (P - Q)) ≤
+        matrixSchattenNorm 1 (S * S)) ∧
+      (max (matrixSingularValue (S * S - P - Q) 0) (matrixSingularValue (P - Q) 0) ≤
+        matrixSingularValue (S * S) 0)) ∧
+    (let R : Matrix (Fin 2) (Fin 2) ℂ := 1
+     let T : Matrix (Fin 2) (Fin 2) ℂ := !![0, 1; 0, 0]
+     let S := R * R
+     let W := R * T * R
+     let P := Wᴴ * W
+     let Q := W * Wᴴ
+     frobSq (P - Q) = 2 ∧ frobSq (S * S - P - Q) = 0 ∧ ((S * S * S * S).trace).re = 2) :=
+  ⟨fun hS hT =>
+    ⟨fun hp => contraction_parallelogram_schatten_ge_two_psd hS hT hp,
+     fun hp1 hp2 hq hpq => contraction_parallelogram_schatten_le_two_psd hS hT hp1 hp2 hq hpq,
+     contraction_parallelogram_schatten_one_psd hS hT,
+     contraction_parallelogram_opNorm_psd hS hT⟩,
+   contraction_parallelogram_sharp_witness⟩
 
 /-- **Unsymmetrized `S_p` Counterexample Linked Directly to `matrixSchattenNorm` (`p = 1, 2, 3, 4`):**
 At `S = diag(1, 2)`, `T = E₂₁`, `S² - 2P = diag(-3, 4)` strictly violates `‖S² - 2P‖_p^p ≤ ‖S²‖_p^p`

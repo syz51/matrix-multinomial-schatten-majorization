@@ -1,0 +1,19 @@
+Third-Party Attributions and License Notice (`lean/NOTICE`)
+
+Original Lean 4 formalization files in this directory (39 `.lean` files outside
+`MatrixInequalities/FormalMath/`) are Copyright (c) 2026 Yizhe Sun and licensed
+under the MIT License (see root `LICENSE`).
+
+Ported Third-Party Apache-2.0 Prerequisites (2 `.lean` files):
+
+1. anthropics/formal-math — von Neumann trace inequality support
+   Repository: https://github.com/anthropics/formal-math
+   Commit: 487d55985d80f85f6b749248c513ec43eae38336
+   Copyright (c) 2026 Anthropic, PBC
+   License: Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0)
+   Files ported under `MatrixInequalities/FormalMath/LinAlg/`:
+     - MatrixInequalities/FormalMath/LinAlg/PosIndex.lean
+       (from `zeta23/Zeta23/LinAlg/PosIndex.lean`)
+     - MatrixInequalities/FormalMath/LinAlg/VonNeumann.lean
+       (from `zeta23/Zeta23/LinAlg/VonNeumann.lean`)
+   Each file retains its original Anthropic copyright and Apache-2.0 SPDX header.

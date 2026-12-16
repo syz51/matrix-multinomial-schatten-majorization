@@ -48,7 +48,7 @@
 
 \author{Yizhe Sun}
 \email{syzroy@gmail.com}
-\date{December 8, 2026}
+\date{December 16, 2026}
 \thanks{Code, Lean~4 formalization, and scripts: \href{https://github.com/syz51/matrix-multinomial-schatten-majorization}{\nolinkurl{github.com/syz51/matrix-multinomial-schatten-majorization}}. Zenodo Concept DOI: \href{https://doi.org/10.5281/zenodo.24947251}{\nolinkurl{10.5281/zenodo.24947251}}.}
 
 \makeatletter
@@ -67,8 +67,8 @@
 \begin{abstract}
 Motivated by the recent noncommutative binomial trace theorem of Kumar and Meka~\cite{KumarMeka2026}, we establish sharp dimension-free ordered quartic matrix multinomial bounds and universal Schatten-norm inequalities for finite-dimensional complex matrices.
 First, for positive semidefinite (PSD) matrices of arbitrary dimension, passing from two to $m \ge 3$ summands strictly reverses the binomial direction: we prove the sharp ordered quartic lower bounds $\frac{8}{9}$ for $m = 3$ and $\frac{13}{16}$ for $m = 4$ (via an explicit $11$-orbit, $33$-square integer noncommutative sum-of-squares identity), together with the exact closed-form planar $m$-gon law $M_m^{\mathrm{ord}}(A_0, \dots, A_{m-1}) = 2 - \frac{6}{m^2}\cot^2(\frac{\pi}{m})$ for all $m \ge 3$.
-Second, the $m = 3$ proof rests on an exact Frobenius ($p = 2$) contraction self-commutator parallelogram; extending it to all Schatten norms $1 \le p \le \infty$ uncovers the universal Ky Fan weak-majorization inequality $\lVert S^2 - 2H^2 \rVert_{(k)} \le \lVert S^2 \rVert_{(k)}$ for Hermitian sandwiches $-S \preceq H \preceq S$, the full Schatten-$S_p$ contraction parallelogram via block dilation and McCarthy--Clarkson interpolation, and explicit boundary counterexamples.
-Every numbered theorem, proposition, and lemma is formally verified in Lean~4 directly from standard Mathlib definitions.
+Second, the $m = 3$ proof rests on an exact Frobenius ($p = 2$) contraction self-commutator parallelogram; extending it to all Schatten norms $1 \le p \le \infty$ uncovers the universal Ky Fan weak-majorization inequality $\lVert S^2 - 2H^2 \rVert_{(k)} \le \lVert S^2 \rVert_{(k)}$ for Hermitian sandwiches $-S \preceq H \preceq S$, the full Schatten-$S_p$ contraction parallelogram via block dilation and McCarthy--Clarkson interpolation, and explicit boundary counterexamples for unsymmetrized terms, higher powers $k \in \{3, 4\}$, and unitary conjugation.
+Every original main theorem and lemma is formally verified in Lean~4 directly from standard Mathlib definitions.
 \end{abstract}
 
 \maketitle
@@ -95,7 +95,7 @@ This manuscript is Paper~1 of three focused papers separated from the archival c
 The LaTeX source, Lean~4 formalization, and $60$-digit FLINT/SymPy verification scripts are archived at \href{https://github.com/syz51/matrix-multinomial-schatten-majorization}{\texttt{github.com/syz51/\allowbreak matrix-multinomial-schatten-majorization}} (Zenodo Concept DOI \mbox{\href{https://doi.org/10.5281/zenodo.24947251}{\nolinkurl{10.5281/zenodo.24947251}}}).
 
 \subsection{Notation}
-Throughout, $\Mat{n}$ denotes the algebra of $n \times n$ complex matrices with identity $I = I_n$, conjugate transpose $M^*$, Hermitian part $\RePart(M) := \frac{1}{2}(M + M^*)$, trace $\tr(M)$, Frobenius inner product $\langle X, Y \rangle_F := \RePart\tr(X^* Y)$, and squared Frobenius norm $\lVert M \rVert_F^2 := \RePart\tr(M^* M)$.
+Throughout, $\Mat{n}$ denotes the algebra of $n \times n$ complex matrices with identity $I = I_n$, conjugate transpose $M^*$, trace $\tr(M)$, standard Euclidean inner product $\langle u, v \rangle := u^* v$ on $\C^n$, real part $\RePart(z)$ for $z \in \C$, Frobenius inner product $\langle X, Y \rangle_F := \RePart\tr(X^* Y)$, and squared Frobenius norm $\lVert M \rVert_F^2 := \RePart\tr(M^* M)$.
 We write $\Herm{n}$ for Hermitian matrices, $\PSD{n}$ for PSD matrices ($A \succeq 0$), $A \preceq B$ for the Loewner order ($B - A \succeq 0$), and $S^{1/2} \in \PSD{n}$ for the unique PSD square root of $S \in \PSD{n}$.
 The standard matrix units are $E_{ij} \in \Mat{n}$ (with $1$ in entry $(i, j)$ and $0$ elsewhere), and $\sigma_x = \bigl(\begin{smallmatrix} 0 & 1 \\ 1 & 0 \end{smallmatrix}\bigr)$ denotes the first Pauli matrix.
 
@@ -154,11 +154,11 @@ Let $n \ge 1$ and $S \in \PSD{n}$.
     \lVert S^2 - P - Q \rVert_{S_p}^q + \lVert P - Q \rVert_{S_p}^q &\;\le\; \lVert S^2 \rVert_{S_p}^q && (1 < p \le 2,\; p^{-1} + q^{-1} = 1), \\
     \max\bigl(\lVert S^2 - P - Q \rVert_{S_p},\, \lVert P - Q \rVert_{S_p}\bigr) &\;\le\; \lVert S^2 \rVert_{S_p} && (p \in \{1, \infty\}).
   \end{align*}
-  Moreover, under the equivalent contraction condition $I - T^* T \succeq 0$, every sorted eigenvalue satisfies $\lambda_j(S^2 - 2P) \le \lambda_j(S^2)$ and $\lambda_j(2P - S^2) \le \lambda_j(S^2)$ for all $1 \le j \le n$.
-  \item[\textup{(iii)}] \textup{(Boundary counterexamples.)} Symmetrization over $(P, Q)$ is necessary, and among integer exponents, the quadratic exponent $k = 2$ is sharp (failing at $k = 1$ and $k = 3, 4$):
+  Moreover, under the equivalent contraction condition $I - T^* T \succeq 0$, the mirror operator satisfies $\lambda_j(2P - S^2) \le \lambda_j(S^2)$ for all $1 \le j \le n$ (complementing the immediate Weyl-monotonicity bound $\lambda_j(S^2 - 2P) \le \lambda_j(S^2)$ from $P \succeq 0$).
+  \item[\textup{(iii)}] \textup{(Boundary counterexamples.)} Symmetrization over $(P, Q)$ is necessary, the quadratic exponent $k = 2$ cannot be increased to $k = 3$ or $k = 4$ even for PSD $0 \preceq H \preceq S$, and Hermitianity cannot be relaxed to unitary conjugation:
   \begin{itemize}
     \item At $S = \diag(1, 2)$ and $T = E_{21}$, $\lVert S^2 - 2P \rVert_{S_p}^p > \lVert S^2 \rVert_{S_p}^p$ for all $p \in \{1, 2, 3, 4\}$.
-    \item For Hermitian sandwiches, $\lVert S^k - 2H^k \rVert_{S_1} \le \lVert S^k \rVert_{S_1}$ fails at $k = 1$ ($S = \diag(2, 1), H = -S$, ratio $3$) and even for PSD $0 \preceq H \preceq S$ at $k = 3, 4$ ($S = \diag(1, \frac{1}{4}), H = \frac{1}{17}\bigl(\begin{smallmatrix} 1 & 2 \\ 2 & 4 \end{smallmatrix}\bigr)$).
+    \item Even for PSD $0 \preceq H \preceq S$, the higher-power analogue $\lVert S^k - 2H^k \rVert_{S_1} \le \lVert S^k \rVert_{S_1}$ fails at $k = 3$ and $k = 4$ for $S = \diag(1, \frac{1}{4})$ and $H = \frac{1}{17}\bigl(\begin{smallmatrix} 1 & 2 \\ 2 & 4 \end{smallmatrix}\bigr)$.
     \item At $n = 3$, the unitary-conjugation analogue $M = S^{1/2}(S - 2 U S U^*)S^{1/2}$ with $S = \diag(4, 2, 1)$ and cyclic shift $U = E_{21} + E_{32} + E_{13}$ satisfies $\lVert M \rVert_{S_1} = 23 > 21 = \lVert S^2 \rVert_{S_1}$.
   \end{itemize}
 \end{enumerate}
@@ -168,7 +168,7 @@ Table~\ref{tab:summary} summarizes all headline bounds, sharp attainment witness
 
 \begin{table}[htbp]
 \centering
-\caption{Summary of main results, sharp attainment witnesses, and boundary counterexamples ($S := \sum A_r$ in Rows~1--2; Row~6 abbreviates the unsymmetrized, exponent $k = 1, 3, 4$, and $n = 3$ unitary-conjugation witnesses of Theorem~\ref{thm:schatten}(iii)). Every row maps 1-to-1 to comparator-checked Lean~4 declarations in \code{lean/INDEX.md}.}
+\caption{Summary of original main results, sharp attainment witnesses, and boundary counterexamples ($S := \sum A_r$ in Rows~1--2; Row~6 abbreviates the unsymmetrized, PSD exponent $k = 3, 4$, and $n = 3$ unitary-conjugation witnesses of Theorem~\ref{thm:schatten}(iii)). Together with Lemma~\ref{lem:sandwich-core}, every row maps directly to the $8$ Table~A comparator-checked Lean~4 declarations in \code{lean/INDEX.md}.}
 \label{tab:summary}
 \vspace{-0.4em}
 \footnotesize
@@ -182,7 +182,7 @@ Thm.~\ref{thm:multinomial}(ii) & $A_0,\dots,A_3 \in \PSD{n}$ & $M_4^{\mathrm{ord
 Thm.~\ref{thm:multinomial}(iii) & $m \ge 3$, $n = 2$ & $M_m^{\mathrm{ord}} = 2 - \frac{6}{m^2}\cot^2(\frac{\pi}{m})$ & Planar $m$-gon ($\to 2(1 - \frac{3}{\pi^2})$) \\
 Thm.~\ref{thm:schatten}(i) & $-S \preceq H \preceq S$ & $\lVert S^2 - 2H^2 \rVert_{(k)} \le \lVert S^2 \rVert_{(k)}$ & Universal ($1 \le k \le n$, all $p \ge 1$) \\
 Thm.~\ref{thm:schatten}(ii) & $S \in \PSD{n}$, $TT^* \preceq I$ & Full $S_p$ ($1 \le p \le \infty$) parallelogram & $p = 2$: $S = I_2, T = E_{12}$ ($2 + 0 = 2$) \\
-Thm.~\ref{thm:schatten}(iii) & Boundary tests & Unsym.\ / $k = 1, 3, 4$ / $n = 3$ $U$ & $3^p + 4^p > 1^p + 4^p$; $23 > 21$ \\
+Thm.~\ref{thm:schatten}(iii) & Boundary tests & Unsym.\ / PSD $k = 3, 4$ / $n = 3$ $U$ & $3^p + 4^p > 1^p + 4^p$; $23 > 21$ \\
 \bottomrule
 \end{tabular}
 \vspace{-0.4em}
@@ -190,14 +190,16 @@ Thm.~\ref{thm:schatten}(iii) & Boundary tests & Unsym.\ / $k = 1, 3, 4$ / $n = 3
 
 \section{Noncommutative Matrix Multinomial Inequalities}\label{sec:multinomial}
 
-We begin with the finite-dimensional Douglas range-factorization lemma~\cite{Douglas1966}, which converts any triple of PSD matrices $A, B, C \in \PSD{n}$ into a contraction triple inside the operator ball of $S := A + B + C$.
+In this section we prove Theorem~\ref{thm:multinomial} in three parts: for $m = 3$, we rewrite the multinomial deficit as a commutator Gram form, pass to a contraction triple via Douglas range factorization, and apply a cube-root-of-unity combination together with the Frobenius contraction parallelogram~\eqref{eq:p2-parallelogram}; for $m = 4$, we close the remaining $\frac{1}{32}$ gap via an explicit $11$-orbit integer NC-SOS identity; and for all $m \ge 3$, we evaluate the regular planar $m$-gon POVM by decomposing $M_m^{\mathrm{ord}}$ into five index-multiplicity classes and summing the alternating phase via geometric series.
 
-\begin{proposition}[Simultaneous PSD Douglas Factorization; known, cf.~\cite{Douglas1966}]\label{prop:douglas}
+We begin by recording the classical finite-dimensional Douglas range-factorization lemma~\cite{Douglas1966} (formalized from Mathlib for completeness in Table~B of \code{lean/INDEX.md}), which converts any triple of PSD matrices $A, B, C \in \PSD{n}$ into a contraction triple inside the operator ball of $S := A + B + C$.
+
+\begin{proposition}[Known; Douglas~\cite{Douglas1966}; formalized for completeness]\label{prop:douglas}
 For every $A, B, C \in \PSD{n}$, there exist $R \in \Herm{n}$ and $E_A, E_B, E_C \in \Mat{n}$ such that $R^2 = A + B + C$, $I - (E_A^* E_A + E_B^* E_B + E_C^* E_C) \succeq 0$, and $R E_A^* E_A R = A$, $R E_B^* E_B R = B$, $R E_C^* E_C R = C$.
 \end{proposition}
 
 \begin{proof}
-Set $S := A + B + C \succeq 0$ and $R := S^{1/2} \in \Herm{n}$. Since $0 \preceq A, B, C \preceq S$, every vector $v \in \ker(R)$ satisfies $\langle v, S v \rangle = 0$ and hence $A v = B v = C v = 0$. Defining $E_X := X^{1/2} R^+$ via the Moore--Penrose pseudoinverse $R^+$ of $R$ yields $R E_X^* E_X R = P_{\operatorname{ran}(R)} X P_{\operatorname{ran}(R)} = X$ for $X \in \{A, B, C\}$, and $E_A^* E_A + E_B^* E_B + E_C^* E_C = R^+ S R^+ = P_{\operatorname{ran}(R)} \preceq I$.
+Set $S := A + B + C \succeq 0$ and $R := S^{1/2} \in \Herm{n}$. Since $0 \preceq A, B, C \preceq S$, every vector $v \in \ker(R)$ satisfies $\langle v, S v \rangle = 0$ and hence $A v = B v = C v = 0$, so $P_{\operatorname{ran}(R)} X P_{\operatorname{ran}(R)} = X$ for $X \in \{A, B, C\}$. Defining $E_X := (R^+ X R^+)^{1/2} \in \PSD{n}$ via the Moore--Penrose pseudoinverse $R^+$ of $R$ yields $E_X^* E_X = R^+ X R^+$, $R E_X^* E_X R = P_{\operatorname{ran}(R)} X P_{\operatorname{ran}(R)} = X$, and $E_A^* E_A + E_B^* E_B + E_C^* E_C = R^+ S R^+ = P_{\operatorname{ran}(R)} \preceq I$.
 \end{proof}
 
 \subsection{Proof of Theorem~\ref{thm:multinomial}\texorpdfstring{(i) ($\frac{8}{9}$ trinomial bound)}{(i) (8/9 trinomial bound)}}
@@ -458,11 +460,11 @@ Applying the McCarthy--Clarkson inequalities for Schatten ideals~\cite{McCarthy1
 \emph{Part~(iii).} All three boundary counterexamples are verified by direct finite-dimensional arithmetic:
 \begin{itemize}
   \item At $S = \diag(1, 2)$ and $T = E_{21}$, we have $W = \sqrt{2}\,E_{21}$, $P = W^* W = 2 E_{11}$, $S^2 = \diag(1, 4)$, and $S^2 - 2P = \diag(-3, 4)$, so $\lVert S^2 - 2P \rVert_{S_p}^p = 3^p + 4^p > 1^p + 4^p = \lVert S^2 \rVert_{S_p}^p$ for every $p \ge 1$ (in particular $p \in \{1, 2, 3, 4\}$).
-  \item At $k = 1$ with $S = \diag(2, 1)$ and $H = -S$, we have $S - 2H = 3S$, giving ratio $3$ (indeed, $H = -S$ gives ratio $3$ for every odd integer $k \ge 1$). For $0 \preceq H \preceq S$ at $k \in \{3, 4\}$ with $S = \diag(1, \frac{1}{4})$ and rank-$1$ $H = \frac{1}{17}\bigl(\begin{smallmatrix} 1 & 2 \\ 2 & 4 \end{smallmatrix}\bigr)$ (note $S - H = \frac{1}{68}\bigl(\begin{smallmatrix} 64 & -8 \\ -8 & 1 \end{smallmatrix}\bigr) \succeq 0$ and $H^k = (\frac{5}{17})^{k-1} H$), exact rational arithmetic gives $\det(S^k - 2H^k) < 0$ ($-\frac{7937}{314432}$ at $k = 3$ and $-\frac{172729}{21381376}$ at $k = 4$), so the two eigenvalues have opposite signs and
+  \item For $0 \preceq H \preceq S$ at $k \in \{3, 4\}$ with $S = \diag(1, \frac{1}{4})$ and rank-$1$ $H = \frac{1}{17}\bigl(\begin{smallmatrix} 1 & 2 \\ 2 & 4 \end{smallmatrix}\bigr)$ (note $S - H = \frac{1}{68}\bigl(\begin{smallmatrix} 64 & -8 \\ -8 & 1 \end{smallmatrix}\bigr) \succeq 0$ and $H^k = (\frac{5}{17})^{k-1} H$), exact rational arithmetic gives $\det(S^k - 2H^k) < 0$ ($-\frac{7937}{314432}$ at $k = 3$ and $-\frac{172729}{21381376}$ at $k = 4$), so the two eigenvalues have opposite signs and
   \[
     \lVert S^k - 2H^k \rVert_{S_1}^2 \;=\; \tr(S^k - 2H^k)^2 - 4\det(S^k - 2H^k) \;>\; \tr(S^k)^2 \;=\; \lVert S^k \rVert_{S_1}^2,
   \]
-  specifically $\lVert S^3 - 2H^3 \rVert_{S_1} \approx 1.015722 > 1.015625 = \frac{65}{64} = \lVert S^3 \rVert_{S_1}$ and $\lVert S^4 - 2H^4 \rVert_{S_1} \approx 1.005145 > 1.00390625 = \frac{257}{256} = \lVert S^4 \rVert_{S_1}$.
+  specifically $\lVert S^3 - 2H^3 \rVert_{S_1} \approx 1.015722 > 1.015625 = \frac{65}{64} = \lVert S^3 \rVert_{S_1}$ and $\lVert S^4 - 2H^4 \rVert_{S_1} \approx 1.005145 > 1.00390625 = \frac{257}{256} = \lVert S^4 \rVert_{S_1}$. (Note that for PSD $0 \preceq H \preceq S$ at $k = 1$ one trivially has $-S \preceq S - 2H \preceq S$, whereas for indefinite Hermitian $-S \preceq H \preceq S$ any odd $k$ fails trivially at $H = -S$ with $S^k - 2H^k = 3S^k$; thus $k = 3, 4$ on $0 \preceq H \preceq S$ are the genuinely nontrivial exponent failures.)
   \item At $n = 3$ with $S = \diag(4, 2, 1)$ and cyclic shift $U = E_{21} + E_{32} + E_{13}$, we have $U S U^* = \diag(1, 4, 2)$, so $M = S^{1/2}(S - 2 U S U^*)S^{1/2} = \diag(8, -12, -3)$ has $\lVert M \rVert_{S_1} = 8 + 12 + 3 = 23 > 16 + 4 + 1 = 21 = \lVert S^2 \rVert_{S_1}$.
 \end{itemize}
 We also note that entrywise singular-value dominance fails even at $k = 2$: for $S = \diag(3, 1)$ and $H = \sqrt{3}\,\sigma_x$ ($S \pm H \succeq 0$), one has $S^2 - 2H^2 = \diag(3, -5)$, so $s_2(S^2 - 2H^2) = 3 > 1 = s_2(S^2)$ even while Ky Fan weak majorization holds ($5 \le 9$ and $5 + 3 \le 9 + 1$).
@@ -470,22 +472,25 @@ We also note that entrywise singular-value dominance fails even at $k = 2$: for 
 
 \section{Formal Verification Architecture and Numerical Cross-Checks}\label{sec:verification}
 
-Every numbered theorem, proposition, and lemma in Sections~\ref{sec:intro}--\ref{sec:schatten} is formally verified in Lean~4 (\code{leanprover/lean4:v4.36.0}, pinned Mathlib \code{v4.36.0}) with \code{autoImplicit = false}, zero \code{sorry}, zero custom axioms, and standard Lean axioms \code{[propext, Classical.choice, Quot.sound]} only (public repository: \href{https://github.com/syz51/matrix-multinomial-schatten-majorization}{\nolinkurl{github.com/syz51/matrix-multinomial-schatten-majorization}}; Zenodo Concept DOI: \href{https://doi.org/10.5281/zenodo.24947251}{\nolinkurl{10.5281/zenodo.24947251}}).
-The $22$ comparator-checked specification theorems are organized into two disjoint parallel shards (Table~\ref{tab:shards}), accompanied by a self-contained raw-Mathlib showcase \code{lean/Headline.lean} proving four flagship corollaries without custom wrapper definitions.
-The von Neumann trace support modules (\code{lean/MatrixInequalities/FormalMath/LinAlg/}) are ported under the Apache-2.0 license from \code{anthropics/formal-math}; all other operator-theoretic modules (McCarthy--Clarkson interpolation via complex Riesz--Thorin, Ky Fan dominance, Douglas factorization, Courant--Fischer spectral mirror, and the $11$-orbit integer NC-SOS identity) are self-contained inside the repository.
+Every original main theorem and lemma in Sections~\ref{sec:intro}--\ref{sec:schatten} (Table~A: Theorems~\ref{thm:multinomial}--\ref{thm:schatten} and Lemma~\ref{lem:sandwich-core}), as well as all classical prerequisites formalized from Mathlib for completeness (Table~B: Proposition~\ref{prop:douglas}~\cite{Douglas1966}, Ky Fan variational principles and dominance~\cite{Fan1949,Fan1951}, McCarthy--Clarkson interpolation~\cite{McCarthy1967}, Courant--Fischer min-max, and the von Neumann trace inequality), is formally verified in Lean~4 (\code{leanprover/lean4:v4.36.0}, pinned Mathlib \code{v4.36.0}) with \code{autoImplicit = false}, zero \code{sorry}, zero custom axioms, and standard Lean axioms \code{[propext, Classical.choice, Quot.sound]} only (public repository: \href{https://github.com/syz51/matrix-multinomial-schatten-majorization}{\nolinkurl{github.com/syz51/matrix-multinomial-schatten-majorization}}; Zenodo Concept DOI: \href{https://doi.org/10.5281/zenodo.24947251}{\nolinkurl{10.5281/zenodo.24947251}}).
+The formalization comprises $39$ original Lean~4 modules plus $2$ ported Apache-2.0 support modules under \code{lean/MatrixInequalities/\allowbreak FormalMath/\allowbreak LinAlg/} (ported from \code{anthropics/formal-math} at commit \code{487d5598}; see \code{lean/NOTICE}).
+All other operator-theoretic modules (McCarthy--Clarkson interpolation via complex Riesz--Thorin, Ky Fan dominance, Douglas factorization, Courant--Fischer spectral mirror, and the $11$-orbit integer NC-SOS identity) are original and self-contained inside the repository.
+
+The $8$ original Table~A comparator-checked theorems are organized into two disjoint parallel shards (Table~\ref{tab:shards}), accompanied by a self-contained raw-Mathlib showcase \code{lean/Headline.lean} proving four flagship theorems (the sharp $\frac{8}{9}$ and $\frac{13}{16}$ bounds with attainment, the full $1 \le p < \infty$ Schatten-$S_p$ contraction parallelogram with $p = 2$ attainment, and all-$S_p$ Hermitian sandwich dominance with spectral-mirror bounds) written directly in raw Mathlib eigenvalue and trace primitives without custom wrapper definitions.
+Known classical prerequisites formalized for completeness (including Proposition~\ref{prop:douglas}~\cite{Douglas1966}) are kept strictly outside the novel Table~A comparator counts and cataloged separately in Table~B of \code{lean/INDEX.md}.
 
 \begin{table}[htbp]
 \centering
-\caption{Summary of the two sharded 5-kernel Lean~4 verification packages ($22$ comparator-checked theorems).}
+\caption{Summary of the two sharded 5-kernel Lean~4 verification packages ($8$ original Table~A comparator-checked theorems; Table~B classical prerequisites such as Proposition~\ref{prop:douglas} are cataloged separately in \code{lean/INDEX.md}).}
 \label{tab:shards}
 \vspace{-0.4em}
 \small
 \begin{tabular}{@{}llcl@{}}
 \toprule
-Shard & Config & Theorems & Scope Covered \\
+Shard & Config & Table~A Theorems & Scope Covered \\
 \midrule
-Pillar 1 & \code{lean/comparator-multinomial.json} & $8$ & Theorem~\ref{thm:multinomial}, Proposition~\ref{prop:douglas} \\
-Pillar 2 & \code{lean/comparator-schatten.json} & $14$ & Theorem~\ref{thm:schatten}, Lemma~\ref{lem:sandwich-core} \\
+Pillar 1 & \code{lean/comparator-multinomial.json} & $3$ & Theorem~\ref{thm:multinomial}(i)--(iii) \\
+Pillar 2 & \code{lean/comparator-schatten.json} & $5$ & Lemma~\ref{lem:sandwich-core}, Theorem~\ref{thm:schatten}(i)--(iii) \\
 \bottomrule
 \end{tabular}
 \vspace{-0.4em}
@@ -496,16 +501,17 @@ Each shard is checked in clean, unmodified upstream continuous integration acros
 (2) the Rust kernel \code{nanoda\_bin} (\code{ammkrn/nanoda\_lib}) inside sandboxed \code{lake comparator};
 (3) the Aeneas-verified Rust checker \code{con-ron --verified} on SHA-256-verified NDJSON proof exports;
 (4) the formally verified Lean checker \code{con-leche --verified} on the same exports; and
-(5) Mario Carneiro's pure-Lean kernel \code{lean4lean --fresh Headline} replaying the full transitive closure.
-A complete theorem-by-theorem mapping appears in \code{lean/INDEX.md}, and all Lean/Mathlib representational conventions (zero-indexing and \code{EuclideanSpace} singular values, with zero Bucket-B mathematical gaps) are documented in \code{lean/DEPARTURES.md}.
+(5) Mario Carneiro's pure-Lean kernel \code{lean4lean --fresh} replaying the full transitive closure of \code{Solution} and \code{Headline}.
+A complete two-table theorem-by-theorem mapping (Table~A original vs.\ Table~B known prerequisites) appears in \code{lean/INDEX.md}, and all Lean/Mathlib representational conventions (zero-indexing and \code{EuclideanSpace} singular values, with zero Bucket-B mathematical gaps) are documented in \code{lean/DEPARTURES.md}.
 Independently, \code{scripts/verify\_flint.py} cross-checks all exact rational witnesses, the planar $m$-gon law ($m \in \{3, 4, 5, 6, 7, 8, 10\}$) and its $1 - \frac{3}{\pi^2}$ limit to $60$-digit FLINT/Arb precision, Remark~\ref{rem:m5-drop}'s $m = 5, n = 3$ pentagonal-cone witness, and all boundary counterexamples of Theorem~\ref{thm:schatten}(iii).
 
 \section*{Acknowledgments and Transparency Disclosure}
 
 This manuscript is Paper~1 of three focused papers separated from the archival compendium under Zenodo Concept DOI \href{https://doi.org/10.5281/zenodo.24864983}{\nolinkurl{10.5281/zenodo.24864983}} (\href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000007\&version=1}{\nolinkurl{PALOMAR-2026-12-06-000007}}), alongside companion papers \href{https://github.com/syz51/zhang-binomial-majorization-obstruction}{\nolinkurl{github.com/syz51/zhang-binomial-majorization-obstruction}} and \href{https://github.com/syz51/accretive-matrix-powers-jordan-ncsos}{\nolinkurl{github.com/syz51/accretive-matrix-powers-jordan-ncsos}}.
-The author conceived the overarching research program, designed and engineered the automated research, formal-audit, and multi-kernel verification workflow, chose the research direction and publication scope, directed the AI agents, and takes responsibility for the release and its formal-verification pipeline.
-Large-language-model agents (Gemini~4 Neon via Antigravity) carried out the mathematical derivations, literature and primary-source checks, Lean~4 formalization, Python/FLINT verification scripts, LaTeX manuscript drafting, and isolated adversarial referee audits.
-The author did not independently hand-verify every mathematical proof step on paper; instead, mathematical soundness rests on end-to-end machine checking of every numbered result directly from standard Mathlib definitions across the five independent Lean~4 kernels listed in Section~\ref{sec:verification} (modulo the representational conventions logged in \code{lean/DEPARTURES.md}), whose exact theorem statements can be audited directly in the companion Lean~4 specification files (\code{lean/MatrixInequalities/Defs.lean}, \code{lean/Statement*.lean}, and \code{lean/Headline.lean}).
+I am an independent researcher who built and ran the AI-assisted research and formal-verification workflow (Gemini~4 Neon via Antigravity), and I take sole responsibility for this release and its verification pipeline.
+Large-language-model agents carried out the mathematical derivations, literature and primary-source checks, Lean~4 formalization, Python/FLINT verification scripts, LaTeX manuscript drafting, and isolated adversarial referee audits.
+I did not independently hand-verify every mathematical proof step on paper; instead, mathematical soundness rests on end-to-end machine checking of every original numbered result (Table~A) directly from standard Mathlib definitions across the five independent Lean~4 kernels in three programming languages listed in Section~\ref{sec:verification}, and of all Table~B completeness declarations in \code{lean/Solution.lean} across the C++ and pure-Lean kernels (modulo the representational conventions logged in \code{lean/DEPARTURES.md}, with $\text{Bucket B} = 0$), whose exact theorem statements can be audited directly in the companion Lean~4 specification files (\code{lean/Headline.lean}, \code{lean/Statement*.lean}, and \code{lean/MatrixInequalities/Defs.lean}).
+Third-party Apache-2.0 von Neumann trace support modules under \nolinkurl{lean/MatrixInequalities/FormalMath/LinAlg/} are gratefully acknowledged and attributed to \code{anthropics/formal-math} in \code{lean/NOTICE} and \code{LICENSE}.
 
 \bibliographystyle{amsplain}
 \bibliography{references}

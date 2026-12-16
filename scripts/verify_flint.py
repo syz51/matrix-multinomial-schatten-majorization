@@ -190,13 +190,7 @@ def check_2_schatten_and_sandwich() -> None:
     assert 3**3 + 5**3 == 152 <= 730 == 9**3 + 1**3
     print("  [PASS] d=2 Hermitian sandwich: s_2 fails (3 > 1) while Fan & S_3 hold (152 <= 730)")
 
-    # 2d. Boundary counterexamples: k=1, k=3,4 PSD, d=3 Cayley unitary
-    S1 = sp.diag(2, 1)
-    H1 = -S1
-    assert sum(abs(e) for e in (S1 - 2 * H1).eigenvals(multiple=True)) == 3 * sum(
-        abs(e) for e in S1.eigenvals(multiple=True)
-    )
-
+    # 2d. Boundary counterexamples: k=3, 4 PSD and d=3 Cayley unitary
     Sp = sp.Matrix([[1, 0], [0, sp.Rational(1, 4)]])
     Hp = sp.Rational(1, 17) * sp.Matrix([[1, 2], [2, 4]])
     assert all(e >= 0 for e in (Sp - Hp).eigenvals())

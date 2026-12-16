@@ -261,6 +261,25 @@ theorem mercedes_benz_povm_sharpness_psd :
   have hA2 : A2.PosSemidef := hscale omega3 conj_omega3_mul
   exact ⟨hA0, hA1, hA2, hmb.1, hmb.2.1, hmb.2.2⟩
 
+/-- **Theorem 1(i) (Sharp `8/9` Noncommutative Trinomial Bound & Mercedes-Benz Attainment):**
+For every finite `n` and every triple of PSD matrices `A, B, C : Matrix n n ℂ`,
+`(8 / 9) Re tr((A + B + C)⁴) ≤ trinomialQuarticSum A B C`, with exact attainment at `n = 2`
+by the regular Mercedes-Benz qubit POVM (`A0 + A1 + A2 = I₂`, `Re tr(S⁴) = 2`, `M₃ = 16/9`). -/
+theorem noncommutative_trinomial_eight_ninths_sharp_psd :
+    (∀ {n : Type u} [Fintype n] [DecidableEq n] {A B C : Matrix n n ℂ},
+      A.PosSemidef → B.PosSemidef → C.PosSemidef →
+      (8 / 9 : ℝ) * (((A + B + C) * (A + B + C) * (A + B + C) * (A + B + C)).trace).re ≤
+        trinomialQuarticSum A B C) ∧
+    (let A0 : Matrix (Fin 2) (Fin 2) ℂ := (1 / 3 : ℂ) • !![1, 1; 1, 1]
+     let A1 : Matrix (Fin 2) (Fin 2) ℂ := (1 / 3 : ℂ) • !![1, star omega3; omega3, 1]
+     let A2 : Matrix (Fin 2) (Fin 2) ℂ := (1 / 3 : ℂ) • !![1, omega3; star omega3, 1]
+     A0.PosSemidef ∧ A1.PosSemidef ∧ A2.PosSemidef ∧
+       A0 + A1 + A2 = 1 ∧
+       (((A0 + A1 + A2) * (A0 + A1 + A2) * (A0 + A1 + A2) * (A0 + A1 + A2)).trace).re = 2 ∧
+       trinomialQuarticSum A0 A1 A2 = 16 / 9) :=
+  ⟨fun hA hB hC => noncommutative_trinomial_eight_ninths_psd hA hB hC,
+   mercedes_benz_povm_sharpness_psd⟩
+
 omit [DecidableEq n] in
 /-- Exact definitional unification between `m4Multinomial` and `multinomial4QuarticSum`. -/
 lemma m4Multinomial_eq_multinomial4QuarticSum (A B C D : Matrix n n ℂ) :
@@ -324,9 +343,32 @@ theorem multinomial4_planar_4gon_sharpness_psd :
   · rw [← hA2]; simpa using Matrix.posSemidef_conjTranspose_mul_self A2ᴴ
   · rw [← hA3]; simpa using Matrix.posSemidef_conjTranspose_mul_self A3ᴴ
 
+/-- **Theorem 1(ii) (Sharp `13/16` Four-Matrix Multinomial Bound & Planar 4-gon Attainment):**
+For every finite `n` and every quadruple of PSD matrices `A0, A1, A2, A3 : Matrix n n ℂ`,
+`(13 / 16) Re tr((A0 + A1 + A2 + A3)⁴) ≤ multinomial4QuarticSum A0 A1 A2 A3` (via the explicit
+11-orbit integer NC-SOS identity), with exact attainment at `n = 2` by the planar 4-gon POVM
+(`S = 2 I₂`, `Re tr(S⁴) = 32`, `M₄ = 26 = (13/16) * 32`). -/
+theorem multinomial4_13_16_sharp_psd :
+    (∀ {n : Type u} [Fintype n] [DecidableEq n] {A0 A1 A2 A3 : Matrix n n ℂ},
+      A0.PosSemidef → A1.PosSemidef → A2.PosSemidef → A3.PosSemidef →
+      let S := A0 + A1 + A2 + A3
+      (13 / 16 : ℝ) * ((S * S * S * S).trace).re ≤ multinomial4QuarticSum A0 A1 A2 A3) ∧
+    (let A0 : Matrix (Fin 2) (Fin 2) ℂ := !![1, 0; 0, 0]
+     let A1 : Matrix (Fin 2) (Fin 2) ℂ := !![(1 / 2 : ℂ), (1 / 2 : ℂ); (1 / 2 : ℂ), (1 / 2 : ℂ)]
+     let A2 : Matrix (Fin 2) (Fin 2) ℂ := !![0, 0; 0, 1]
+     let A3 : Matrix (Fin 2) (Fin 2) ℂ := !![(1 / 2 : ℂ), -(1 / 2 : ℂ); -(1 / 2 : ℂ), (1 / 2 : ℂ)]
+     let S := A0 + A1 + A2 + A3
+     A0.PosSemidef ∧ A1.PosSemidef ∧ A2.PosSemidef ∧ A3.PosSemidef ∧
+       S = (2 : ℂ) • (1 : Matrix (Fin 2) (Fin 2) ℂ) ∧
+       ((S * S * S * S).trace).re = 32 ∧
+       multinomial4QuarticSum A0 A1 A2 A3 = 26 ∧
+       multinomial4QuarticSum A0 A1 A2 A3 = (13 / 16 : ℝ) * ((S * S * S * S).trace).re) :=
+  ⟨fun hA0 hA1 hA2 hA3 => multinomial4_13_16_bound_psd hA0 hA1 hA2 hA3,
+   multinomial4_planar_4gon_sharpness_psd⟩
+
 end RawPosSemidefMultinomial
 
-/-! ## Part 3: Lean-Certified Theorem 2 Boundary Counterexamples (`p = 1, 3, 4` & `d = 3` Unitary) -/
+/-! ## Part 3: Lean-Certified Theorem 2(iii) Boundary Counterexamples -/
 
 section Theorem2BoundaryWitnesses
 
@@ -380,48 +422,7 @@ private lemma schatten1_sq_ge_diff_diag_offdiag {X : Matrix (Fin 2) (Fin 2) ℂ}
   have hsq := pow_le_pow_left₀ (abs_nonneg _) hge 2
   simpa [sq_abs] using hsq
 
-/-- **Theorem 2 Boundary Witness (`p = 1` Failure on `-S ≤ H ≤ S`):**
-At `S = diag(2, 1)` and `H = -S`, `‖S - 2H‖_{S_1} = 9 = 3 ‖S‖_{S_1} > ‖S‖_{S_1}`. -/
-theorem hermitian_sandwich_pow1_counterexample :
-    let S : Matrix (Fin 2) (Fin 2) ℂ := !![2, 0; 0, 1]
-    let H : Matrix (Fin 2) (Fin 2) ℂ := -S
-    S.PosSemidef ∧ H.IsHermitian ∧ (S + H).PosSemidef ∧ (S - H).PosSemidef ∧
-      matrixSchattenNorm 1 (S - (2 : ℂ) • H) = 3 * matrixSchattenNorm 1 S ∧
-      matrixSchattenNorm 1 S < matrixSchattenNorm 1 (S - (2 : ℂ) • H) := by
-  intro S H
-  have hS : S.PosSemidef := by
-    have hfac : S = !![(Real.sqrt 2 : ℂ), 0; 0, 1]ᴴ * !![(Real.sqrt 2 : ℂ), 0; 0, 1] := by
-      have hsq : (Real.sqrt 2 : ℂ) * (Real.sqrt 2 : ℂ) = 2 := by
-        exact_mod_cast Real.mul_self_sqrt (by norm_num : (0 : ℝ) ≤ 2)
-      ext i j; fin_cases i <;> fin_cases j <;>
-        simp [S, Matrix.mul_apply, Matrix.conjTranspose_apply, Fin.sum_univ_two, hsq]
-    rw [hfac]; exact Matrix.posSemidef_conjTranspose_mul_self _
-  have hH : H.IsHermitian := hS.isHermitian.neg
-  have hplus : (S + H).PosSemidef := by
-    have : S + H = 0 := add_neg_cancel S
-    rw [this]; exact Matrix.PosSemidef.zero
-  have hminus : (S - H).PosSemidef := by
-    have : S - H = (2 : ℝ) • S := by
-      dsimp only [H]; rw [sub_neg_eq_add, two_smul]
-    rw [this]; exact hS.smul (by norm_num)
-  have hS_diag : S = Matrix.diagonal ![(2 : ℂ), 1] := by
-    ext i j; fin_cases i <;> fin_cases j <;> simp [S, Matrix.diagonal]
-  have hX_diag : S - (2 : ℂ) • H = Matrix.diagonal ![(6 : ℂ), 3] := by
-    ext i j; fin_cases i <;> fin_cases j <;> simp [H, S, Matrix.diagonal] <;> norm_num
-  have hns : matrixSchattenNorm 1 S = 3 := by
-    have h1 := matrixSchattenNorm_rpow_diagonal (p := 1) (by norm_num) ![(2 : ℂ), 1]
-    rw [← hS_diag, Real.rpow_one, Fin.sum_univ_two] at h1
-    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Complex.norm_ofNat, norm_one,
-      Real.rpow_one] at h1
-    linarith
-  have hnx : matrixSchattenNorm 1 (S - (2 : ℂ) • H) = 9 := by
-    have h1 := matrixSchattenNorm_rpow_diagonal (p := 1) (by norm_num) ![(6 : ℂ), 3]
-    rw [← hX_diag, Real.rpow_one, Fin.sum_univ_two] at h1
-    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Complex.norm_ofNat, Real.rpow_one] at h1
-    linarith
-  exact ⟨hS, hH, hplus, hminus, by linarith, by linarith⟩
-
-/-- **Theorem 2 Boundary Witnesses (`p = 3` and `p = 4` Failures Even on PSD `0 ≤ H ≤ S`):**
+/-- **Theorem 2 Boundary Witnesses (`k = 3` and `k = 4` Failures Even on PSD `0 ≤ H ≤ S`):**
 At rational `S = diag(1, 1/4)` and `H = (1/17) !![1, 2; 2, 4]` (`0 ≤ H ≤ S`),
 BOTH `‖S³ - 2H³‖_{S_1} > ‖S³‖_{S_1}` and `‖S⁴ - 2H⁴‖_{S_1} > ‖S⁴‖_{S_1}` hold. -/
 theorem hermitian_sandwich_pow3_pow4_psd_counterexamples :
@@ -575,6 +576,36 @@ theorem hermitian_sandwich_d3_cayley_unitary_counterexample :
       Matrix.tail_cons, Complex.norm_ofNat, norm_one, Real.rpow_one] at h1
     linarith
   exact ⟨hRR, hU, hM, hM1, hS1, by linarith⟩
+
+/-- **Theorem 2(iii) (Genuine Boundary Counterexamples):**
+Combines all three nontrivial boundary failures of Theorem 2:
+(1) Unsymmetrized `S_p` failure (`S = diag(1, 2)`, `T = E₂₁`, `p ∈ {1, 2, 3, 4}`);
+(2) Higher-power PSD sandwich failure (`0 ≤ H ≤ S` at `k = 3, 4`);
+(3) `n = 3` cyclic-shift unitary-conjugation failure (`23 > 21`). -/
+theorem schatten_boundary_counterexamples :
+    (let S : Matrix (Fin 2) (Fin 2) ℂ := !![1, 0; 0, 2]
+     let R : Matrix (Fin 2) (Fin 2) ℂ := !![1, 0; 0, (Real.sqrt 2 : ℂ)]
+     let T : Matrix (Fin 2) (Fin 2) ℂ := !![0, 0; 1, 0]
+     let W := R * T * R
+     let P := Wᴴ * W
+     S.PosSemidef ∧ R.IsHermitian ∧ R * R = S ∧ (1 - T * Tᴴ).PosSemidef ∧
+     ∀ p ∈ ({(1 : ℝ), 2, 3, 4} : Finset ℝ),
+       matrixSchattenNorm p (S * S) ^ p < matrixSchattenNorm p (S * S - (2 : ℂ) • P) ^ p) ∧
+    (let S : Matrix (Fin 2) (Fin 2) ℂ := !![1, 0; 0, (1 / 4 : ℂ)]
+     let H : Matrix (Fin 2) (Fin 2) ℂ := (1 / 17 : ℂ) • !![1, 2; 2, 4]
+     S.PosSemidef ∧ H.PosSemidef ∧ (S - H).PosSemidef ∧
+       matrixSchattenNorm 1 (S ^ 3) < matrixSchattenNorm 1 (S ^ 3 - (2 : ℂ) • H ^ 3) ∧
+       matrixSchattenNorm 1 (S ^ 4) < matrixSchattenNorm 1 (S ^ 4 - (2 : ℂ) • H ^ 4)) ∧
+    (let S : Matrix (Fin 3) (Fin 3) ℂ := !![4, 0, 0; 0, 2, 0; 0, 0, 1]
+     let R : Matrix (Fin 3) (Fin 3) ℂ := !![2, 0, 0; 0, (Real.sqrt 2 : ℂ), 0; 0, 0, 1]
+     let U : Matrix (Fin 3) (Fin 3) ℂ := !![0, 0, 1; 1, 0, 0; 0, 1, 0]
+     let M := R * (S - (2 : ℂ) • (U * S * Uᴴ)) * R
+     R * R = S ∧ Uᴴ * U = 1 ∧ M = Matrix.diagonal ![(8 : ℂ), -12, -3] ∧
+       matrixSchattenNorm 1 M = 23 ∧ matrixSchattenNorm 1 (S * S) = 21 ∧
+       matrixSchattenNorm 1 (S * S) < matrixSchattenNorm 1 M) :=
+  ⟨unsymmetrized_sp_witnesses_schatten,
+   hermitian_sandwich_pow3_pow4_psd_counterexamples,
+   hermitian_sandwich_d3_cayley_unitary_counterexample⟩
 
 end Theorem2BoundaryWitnesses
 
