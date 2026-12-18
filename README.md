@@ -1,8 +1,8 @@
 # Sharp Noncommutative Quartic Matrix Multinomial Bounds and Schatten $`S_p`$ Hermitian Sandwich Majorization
 
-[![Verification](https://github.com/syz51/matrix-multinomial-schatten-majorization/actions/workflows/verify.yml/badge.svg)](https://github.com/syz51/matrix-multinomial-schatten-majorization/actions/workflows/verify.yml) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24947251.svg)](https://doi.org/10.5281/zenodo.24947251) [![License](https://img.shields.io/badge/License-MIT%20%2F%20CC--BY--4.0-blue.svg)](LICENSE)
+[![Verification](https://github.com/syz51/matrix-multinomial-schatten-majorization/actions/workflows/verify.yml/badge.svg)](https://github.com/syz51/matrix-multinomial-schatten-majorization/actions/workflows/verify.yml) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24947251.svg)](https://doi.org/10.5281/zenodo.24947251) [![Hexagon](https://img.shields.io/badge/Hexagon-2612.03128-0969da.svg)](https://hexagonmath.org/2612.03128) [![License](https://img.shields.io/badge/License-MIT%20%2F%20CC--BY--4.0-blue.svg)](LICENSE)
 
-**[Read the Paper (PDF)](paper/matrix-multinomial-schatten-majorization.pdf)** · [Zenodo Preprint (`v1.1.0`)](https://doi.org/10.5281/zenodo.25297661) · [Yizhe Sun](https://orcid.org/0009-0005-6505-5461) (2026)
+**[Read the Paper (PDF)](paper/matrix-multinomial-schatten-majorization.pdf)** · **Hexagon:** [hexagon:2612.03128](https://hexagonmath.org/2612.03128) · [Zenodo Preprint (`v1.1.0`)](https://doi.org/10.5281/zenodo.25297661) · [Yizhe Sun](https://orcid.org/0009-0005-6505-5461) (2026)
 
 This repository contains the LaTeX source, end-to-end Mathlib-closed Lean 4 formalization (`leanprover/lean4:v4.36.0`, **39 original + 2 ported Apache-2.0** Lean 4 modules, verified across five independent Lean kernels in three languages — start with [`lean/Headline.lean`](lean/Headline.lean) or [`lean/Statement.lean`](lean/Statement.lean)), and 60-digit FLINT / SymPy verification suite.
 
